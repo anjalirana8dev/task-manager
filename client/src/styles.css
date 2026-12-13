@@ -1,0 +1,289 @@
+:root {
+  color-scheme: light dark;
+  --page: #f5f2ec;
+  --card: #fffdf9;
+  --ink: #1d1b18;
+  --muted: #7a746a;
+  --line: #e4dfd5;
+  --accent: #2f6b4f;
+  --accent-ink: #ffffff;
+  --danger: #b3372f;
+  --danger-bg: #fbe9e6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #151614;
+    --card: #1e201d;
+    --ink: #ecebe6;
+    --muted: #959a90;
+    --line: #2f322d;
+    --accent: #6fbf95;
+    --accent-ink: #10201a;
+    --danger: #f08a80;
+    --danger-bg: #3a1f1c;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  background: var(--page);
+  color: var(--ink);
+}
+
+main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 64px 20px;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Header */
+
+.date {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 4px 0 0;
+  font-family: ui-serif, Georgia, 'Times New Roman', serif;
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.summary {
+  margin: 4px 0 12px;
+  color: var(--muted);
+}
+
+.progress {
+  height: 4px;
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 2px;
+}
+
+.progress div {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+/* Add form */
+
+form {
+  display: flex;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+form input::placeholder {
+  color: var(--muted);
+}
+
+form button {
+  padding: 12px 20px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: 10px;
+}
+
+form button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Error message */
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-radius: 10px;
+}
+
+.error span {
+  flex: 1;
+}
+
+.error button {
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Filters */
+
+nav {
+  display: flex;
+  gap: 4px;
+  margin-top: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+nav button {
+  margin-bottom: -1px;
+  padding: 8px 12px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+
+nav button.active {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+.count {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* List */
+
+.status {
+  margin: 32px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.check {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1;
+  color: transparent;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+}
+
+.check:hover {
+  border-color: var(--accent);
+}
+
+.completed .check {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.title,
+.edit {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  overflow-wrap: anywhere;
+}
+
+.completed .title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.edit {
+  padding: 2px 6px;
+  background: var(--page);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+}
+
+/* Edit and Delete stay hidden until the row is hovered or focused.
+   Touch screens have no hover, so they always show them. */
+
+.row-action {
+  padding: 2px 6px;
+  font-size: 14px;
+  color: var(--muted);
+  border-radius: 6px;
+  opacity: 0;
+}
+
+li:hover .row-action,
+li:focus-within .row-action {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .row-action {
+    opacity: 1;
+  }
+}
+
+.row-action:hover {
+  color: var(--ink);
+  background: var(--line);
+}
+
+.row-action.danger:hover {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
